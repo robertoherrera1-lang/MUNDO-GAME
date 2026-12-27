@@ -1,31 +1,48 @@
 # MUNDO GAME 🎮
-Aplicación móvil de descubrimiento de videojuegos para el Módulo 3.
+
+Aplicación móvil de descubrimiento y biblioteca personal de videojuegos para el Módulo 3.
 
 ## Tecnologías
 - NativeScript + Angular + TypeScript.
 - Node.js + Express y SQLite.
-- NgRx Store (Redux) para favoritos y lecturas recientes.
-- ApplicationSettings para persistir nombre y URL del servidor.
+- NgRx Store, patrón Redux, para favoritos y videojuegos seleccionados.
+- ApplicationSettings para persistir el nombre y la URL de la API.
 
 ## Requisitos del módulo
-1. API Express GET filtrada por query string.
-2. Catálogo con búsqueda y botón.
-3. URL configurable del servidor/ngrok.
-4. Servicio Angular dedicado a HTTP.
-5. Settings con persistencia local.
-6. Edición persistente del nombre de usuario.
-7. Favoritos desde el listado.
-8. Pantalla de favoritos.
-9. «Leer ahora» despacha acción NgRx.
-10. Lista reciente reactiva desde Store.
+1. Backend Node.js + Express con servicio GET filtrable por query string.
+2. Catálogo de videojuegos con campo de búsqueda y botón funcional.
+3. URL configurable de Express/Ngrok para la conexión HTTP desde NativeScript.
+4. Servicio Angular dedicado a las solicitudes HTTP.
+5. Sección Ajustes que lee y persiste el nombre con ApplicationSettings.
+6. Edición del nombre de jugador con persistencia local.
+7. Icono de estrella para guardar favoritos desde el catálogo.
+8. Sección Favoritos con los videojuegos guardados.
+9. Botón **Jugar ahora** en Favoritos que despacha la acción `playNow` al Store.
+10. Sección Jugados que muestra reactivamente los elementos seleccionados consultando NgRx Store.
 
-## API
-Desde server/: `npm install` y `npm start`. Prueba `http://localhost:3000/api/health` y `/api/games?q=mario`.
+## Ejecutar el backend
+Desde la carpeta `server`:
+
+```bash
+npm install
+npm start
+```
+
+Comprobar:
+- `http://localhost:3000/api/health`
+- `http://localhost:3000/api/games?q=mario`
 
 ## Conexión móvil
-Emulador Android: `http://10.0.2.2:3000`. Teléfono: IP local de tu PC. Para acceso externo, ejecuta `ngrok http 3000` y pega la URL HTTPS en Ajustes.
+- Emulador Android: `http://10.0.2.2:3000`.
+- Teléfono físico: usa la IP local de la computadora en la misma red.
+- Ngrok: ejecuta `ngrok http 3000` y pega la URL HTTPS en Ajustes.
 
-## App
-En la raíz: `npm install` y `ns run android` con NativeScript CLI y Android SDK instalados.
+## Ejecutar la app
+En la raíz del proyecto, instala las dependencias y ejecuta NativeScript con Android SDK configurado:
 
-El catálogo contiene datos demostrativos almacenados en SQLite.
+```bash
+npm install
+ns run android
+```
+
+El catálogo inicial contiene datos demostrativos almacenados en SQLite. Los favoritos y la lista de Jugados viven en el Store durante la sesión.
