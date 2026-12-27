@@ -1,1 +1,0 @@
-export interface Game { id:number; title:string; genre:string; platform:string; year:number; description:string; cover:string; }

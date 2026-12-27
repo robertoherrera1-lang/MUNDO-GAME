@@ -1,0 +1,50 @@
+name: Validate MUNDO GAME
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check required project files
+        run: |
+          test -f package.json
+          test -f src/main.ts
+          test -f src/app/app.module.ts
+          test -f src/app/services/game-api.service.ts
+          test -f src/app/store/favorites.reducer.ts
+          test -f server/package.json
+          test -f server/src/server.js
+          test -f server/src/database.js
+
+      - name: Install backend dependencies
+        working-directory: server
+        run: npm install
+
+      - name: Check backend JavaScript syntax
+        run: |
+          node --check server/src/server.js
+          node --check server/src/database.js
+
+      - name: Install mobile dependencies
+        run: npm install --ignore-scripts
+
+      - name: Check TypeScript
+        run: npx tsc --noEmit
