@@ -25,6 +25,8 @@ jobs:
       - name: Check required project files
         run: |
           test -f package.json
+          test -f webpack.config.js
+          test -f nativescript.config.ts
           test -f src/main.ts
           test -f src/app/app.module.ts
           test -f src/app/services/game-api.service.ts
@@ -43,7 +45,19 @@ jobs:
           node --check server/src/database.js
 
       - name: Install mobile dependencies
-        run: npm install --ignore-scripts
+        run: npm install
 
       - name: Check TypeScript
         run: npx tsc --noEmit
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Android application
+        run: npx ns build android --no-hmr
