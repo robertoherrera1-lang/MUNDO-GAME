@@ -88,3 +88,11 @@ jobs:
 
       - name: Build Android application
         run: npx ns build android --no-hmr
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mundo-game-android-apk
+          path: platforms/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
