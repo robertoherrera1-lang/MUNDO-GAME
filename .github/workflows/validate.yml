@@ -88,3 +88,43 @@ jobs:
 
       - name: Build Android application
         run: npx ns build android --no-hmr
+
+      - name: Run app on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            set -euo pipefail
+            npm --prefix server start > /tmp/mundo-game-api.log 2>&1 &
+            SERVER_PID=$!
+            trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent http://127.0.0.1:3000/api/health > /tmp/mundo-game-health.json; then
+                break
+              fi
+              sleep 1
+            done
+            grep -q '"status":"ok"' /tmp/mundo-game-health.json
+
+            adb wait-for-device
+            adb shell getprop sys.boot_completed | grep -q 1
+            adb install -r platforms/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p com.robertoherrera.mundogame 1
+            sleep 15
+
+            adb shell pidof com.robertoherrera.mundogame
+            adb shell uiautomator dump /sdcard/mundo-game-ui.xml >/dev/null
+            adb shell cat /sdcard/mundo-game-ui.xml > /tmp/mundo-game-ui.xml
+            grep -q 'MUNDO GAME' /tmp/mundo-game-ui.xml
+            grep -q 'EXPLORA EL UNIVERSO GAMER' /tmp/mundo-game-ui.xml
+
+            adb logcat -d -t 5000 > /tmp/mundo-game-logcat.txt
+            if grep -E 'FATAL EXCEPTION|Process: com.robertoherrera.mundogame' /tmp/mundo-game-logcat.txt; then
+              echo "Se detectó un cierre inesperado de MUNDO GAME."
+              exit 1
+            fi
+            echo "Android emulator smoke test: APK instalado, aplicación abierta y pantalla principal visible."
