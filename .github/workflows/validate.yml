@@ -47,6 +47,10 @@ jobs:
           node --check server/src/server.js
           node --check server/src/database.js
 
+      - name: Test Express API endpoints
+        working-directory: server
+        run: npm test
+
       - name: Install mobile dependencies
         run: npm install
 
