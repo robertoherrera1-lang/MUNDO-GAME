@@ -91,16 +91,14 @@ jobs:
 
       - name: Run app on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30
           target: google_apis
-          arch: x86
+          arch: x86_64
           profile: pixel_2
           emulator-boot-timeout: 900
           cores: 2
-          disable-linux-hw-accel: true
+          disable-linux-hw-accel: false
           script: |
             set -euo pipefail
             npm --prefix server start > /tmp/mundo-game-api.log 2>&1 &
