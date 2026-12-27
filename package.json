@@ -25,5 +25,6 @@
     "@nativescript/webpack": "~5.0.0",
     "nativescript": "^9.2.0",
     "typescript": "~5.8.3"
-  }
+  },
+  "main": "src/main.ts"
 }
